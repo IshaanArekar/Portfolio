@@ -243,28 +243,28 @@
           <li class="work-item card" data-tags="dev security">
             <div class="card-top">
               <div class="logo" aria-hidden="true">
-                <img src="assets/dome-logo.svg?v=2" alt="" width="149" height="38" loading="lazy" onerror="this.remove()" />
+                <img src="assets/dome-logo.svg?v=3" alt="" width="149" height="38" loading="lazy" onerror="this.remove()" />
                 <span>DM</span>
               </div>
               <span class="card-meta"><span class="w-id">P-01</span> <span class="tag tag-both">both</span></span>
             </div>
             <h3 class="card-title">Dome</h3>
-            <p class="card-sum">Six-agent investigation tool that traces a trafficking ring from social posts to a building. Built at HackPrinceton.</p>
+            <p class="card-sum">Six-agent investigation tool that links coordinated accounts and narrows their photos down to a building. Built at HackPrinceton.</p>
             <p class="card-stack">Python · LangChain deepagents · LangGraph · Gemini · NetworkX · Flask · pytest · team of three</p>
             <details>
               <summary>write-up</summary>
               <dl class="writeup">
                   <dt>Problem</dt>
-                  <dd>Trust and safety teams, anti-trafficking NGOs and police units see scattered ads and accounts. Working out which ones are one ring, and where its photos were taken, is slow manual work.</dd>
+                  <dd>Trust and safety teams see scattered posts and accounts. Working out which ones are run by the same group, and where their photos were taken, is slow manual work.</dd>
                   <dt>What I built</dt>
-                  <dd>Dome runs six agents under a LangChain deepagents supervisor: Spotter, Linker, Zoner, Lister, Locator and Briefer. On a three-person team I built the synthetic dataset (accounts, posts, messages and payments, with hard negatives and a hidden answer key no agent can open), the Zoner that draws the ring's area of activity, the Briefer that scores each lead High, Medium or Low, a money agent that clusters wallets and assigns their roles, the rule-based Spotter, cited Q&amp;A over the case files, and the first version of the UI.</dd>
+                  <dd>Dome runs six agents under a LangChain deepagents supervisor: Spotter, Linker, Zoner, Lister, Locator and Briefer. On a three-person team I built the synthetic dataset (accounts, posts, messages and payments, with hard negatives and a hidden answer key no agent can open), the Zoner that draws the group's area of activity, the Briefer that scores each lead High, Medium or Low, a money agent that clusters wallets and assigns their roles, the rule-based Spotter, cited Q&amp;A over the case files, and the first version of the UI.</dd>
                   <dt class="sec-dt">Security considerations</dt>
                   <dd>All data is synthetic and nothing is scraped. Numbers come from code and the LLM only writes words: the report tool refuses any number not already in the brief, plus street addresses and phone numbers. Dome gives an area, never an address, and has no tool that contacts or publishes anything. Sub-agents can read the case folder but every write is denied, and each rule decision is logged with its evidence to an audit trail.</dd>
                   <dt>Outcome</dt>
-                  <dd>On the synthetic case, Dome found the ring with 1.00 precision and 1.00 recall, linked 0 of 150 hard negatives, and ranked the right building #1 of 125 scans for a High lead. The Spotter scored 1.00 precision@10 with 0 of 168 negatives flagged, and wallet clustering hit 1.00 precision and recall. A replay of the run is live at dome.surf.</dd>
+                  <dd>On the synthetic case, Dome found the coordinated group with 1.00 precision and 1.00 recall, linked 0 of 150 hard negatives, and ranked the right building #1 of 125 scans for a High lead. The Spotter scored 1.00 precision@10 with 0 of 168 negatives flagged, and wallet clustering hit 1.00 precision and recall.</dd>
               </dl>
             </details>
-            <p class="w-links"><a class="link" href="https://dome.surf" target="_blank" rel="noopener">live ↗</a> <a class="link" href="https://youtu.be/n3xntLqfbcA" target="_blank" rel="noopener">demo ↗</a> <a class="link" href="https://github.com/YT37/Dome" target="_blank" rel="noopener">github ↗</a></p>
+            <p class="w-links"><a class="link" href="https://youtu.be/n3xntLqfbcA" target="_blank" rel="noopener">demo ↗</a> <a class="link" href="https://github.com/YT37/Dome" target="_blank" rel="noopener">github ↗</a></p>
           </li>
           <li class="work-item card" data-tags="dev cloud">
             <div class="card-top">
