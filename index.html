@@ -240,13 +240,39 @@
         </div>
 
         <ul class="cards">
+          <li class="work-item card" data-tags="dev security">
+            <div class="card-top">
+              <div class="logo" aria-hidden="true">
+                <img src="assets/dome-logo.svg?v=2" alt="" width="149" height="38" loading="lazy" onerror="this.remove()" />
+                <span>DM</span>
+              </div>
+              <span class="card-meta"><span class="w-id">P-01</span> <span class="tag tag-both">both</span></span>
+            </div>
+            <h3 class="card-title">Dome</h3>
+            <p class="card-sum">Six-agent investigation tool that traces a trafficking ring from social posts to a building. Built at HackPrinceton.</p>
+            <p class="card-stack">Python · LangChain deepagents · LangGraph · Gemini · NetworkX · Flask · pytest · team of three</p>
+            <details>
+              <summary>write-up</summary>
+              <dl class="writeup">
+                  <dt>Problem</dt>
+                  <dd>Trust and safety teams, anti-trafficking NGOs and police units see scattered ads and accounts. Working out which ones are one ring, and where its photos were taken, is slow manual work.</dd>
+                  <dt>What I built</dt>
+                  <dd>Dome runs six agents under a LangChain deepagents supervisor: Spotter, Linker, Zoner, Lister, Locator and Briefer. On a three-person team I built the synthetic dataset (accounts, posts, messages and payments, with hard negatives and a hidden answer key no agent can open), the Zoner that draws the ring's area of activity, the Briefer that scores each lead High, Medium or Low, a money agent that clusters wallets and assigns their roles, the rule-based Spotter, cited Q&amp;A over the case files, and the first version of the UI.</dd>
+                  <dt class="sec-dt">Security considerations</dt>
+                  <dd>All data is synthetic and nothing is scraped. Numbers come from code and the LLM only writes words: the report tool refuses any number not already in the brief, plus street addresses and phone numbers. Dome gives an area, never an address, and has no tool that contacts or publishes anything. Sub-agents can read the case folder but every write is denied, and each rule decision is logged with its evidence to an audit trail.</dd>
+                  <dt>Outcome</dt>
+                  <dd>On the synthetic case, Dome found the ring with 1.00 precision and 1.00 recall, linked 0 of 150 hard negatives, and ranked the right building #1 of 125 scans for a High lead. The Spotter scored 1.00 precision@10 with 0 of 168 negatives flagged, and wallet clustering hit 1.00 precision and recall. A replay of the run is live at dome.surf.</dd>
+              </dl>
+            </details>
+            <p class="w-links"><a class="link" href="https://dome.surf" target="_blank" rel="noopener">live ↗</a> <a class="link" href="https://youtu.be/n3xntLqfbcA" target="_blank" rel="noopener">demo ↗</a> <a class="link" href="https://github.com/YT37/Dome" target="_blank" rel="noopener">github ↗</a></p>
+          </li>
           <li class="work-item card" data-tags="dev cloud">
             <div class="card-top">
               <div class="logo" aria-hidden="true">
                 <img src="assets/fitstack-logo.png" alt="" width="166" height="38" loading="lazy" onerror="this.remove()" />
                 <span>FS</span>
               </div>
-              <span class="card-meta"><span class="w-id">P-01</span> <span class="tag tag-dev">dev</span></span>
+              <span class="card-meta"><span class="w-id">P-02</span> <span class="tag tag-dev">dev</span></span>
             </div>
             <h3 class="card-title">FitStack</h3>
             <p class="card-sum">Real-time occupancy tracker running YOLOv4 on the GPU.</p>
@@ -272,7 +298,7 @@
                 <img src="assets/scantaps-logo.png" alt="" width="69" height="38" loading="lazy" onerror="this.remove()" />
                 <span>ST</span>
               </div>
-              <span class="card-meta"><span class="w-id">P-02</span> <span class="tag tag-both">both</span></span>
+              <span class="card-meta"><span class="w-id">P-03</span> <span class="tag tag-both">both</span></span>
             </div>
             <h3 class="card-title">ScanTaps</h3>
             <p class="card-sum">Privacy-first lost and found for ASU, using NFC and QR tags.</p>
@@ -298,7 +324,7 @@
                 <img src="assets/vitra-logo.svg" alt="" width="124" height="38" loading="lazy" onerror="this.remove()" />
                 <span>VT</span>
               </div>
-              <span class="card-meta"><span class="w-id">P-03</span> <span class="tag tag-sec">sec</span></span>
+              <span class="card-meta"><span class="w-id">P-04</span> <span class="tag tag-sec">sec</span></span>
             </div>
             <h3 class="card-title">VITRA automation</h3>
             <p class="card-sum">Python tooling for vendor IT risk assessments at ASU.</p>
@@ -324,7 +350,7 @@
                 <img src="assets/flaskblog-logo.svg" alt="" width="111" height="38" loading="lazy" onerror="this.remove()" />
                 <span>FB</span>
               </div>
-              <span class="card-meta"><span class="w-id">P-04</span> <span class="tag tag-dev">dev</span></span>
+              <span class="card-meta"><span class="w-id">P-05</span> <span class="tag tag-dev">dev</span></span>
             </div>
             <h3 class="card-title">Flask Blog Platform</h3>
             <p class="card-sum">Multi-user blogging app with full authentication.</p>
@@ -350,7 +376,7 @@
                 <img src="assets/weather-logo.svg" alt="" width="118" height="38" loading="lazy" onerror="this.remove()" />
                 <span>WX</span>
               </div>
-              <span class="card-meta"><span class="w-id">P-05</span> <span class="tag tag-dev">dev</span></span>
+              <span class="card-meta"><span class="w-id">P-06</span> <span class="tag tag-dev">dev</span></span>
             </div>
             <h3 class="card-title">Weather Desktop Client</h3>
             <p class="card-sum">PyQt5 desktop app on the OpenWeatherMap API.</p>
@@ -375,7 +401,7 @@
               <div class="logo" aria-hidden="true">
                 <span>SOC</span>
               </div>
-              <span class="card-meta"><span class="w-id">P-06</span> <span class="tag tag-plan">in progress</span></span>
+              <span class="card-meta"><span class="w-id">P-07</span> <span class="tag tag-plan">in progress</span></span>
             </div>
             <h3 class="card-title">SOC home lab</h3>
             <p class="card-sum">SIEM, log ingestion, sample detections and an investigation write-up.</p>
@@ -509,6 +535,7 @@
         <div class="section-head"><span class="idx">06</span><h2 id="ach-title" data-scramble>Achievements</h2></div>
         <!-- TODO: add awards, hackathons and certifications here only once earned -->
         <ul class="rows">
+          <li><span>HackPrinceton, Fall 2026<span class="row-sub">built Dome, a six-agent investigation tool, on a team of three</span></span><span class="row-meta">hackathon</span></li>
           <li><span>4.00 GPA<span class="row-sub">B.S. Computer Science, Arizona State University</span></span><span class="row-meta">academic</span></li>
           <li><span>Dean's List<span class="row-sub">two consecutive years, ASU</span></span><span class="row-meta">honor</span></li>
           <li><span>NAMU Scholarship<span class="row-sub">recipient, first year at ASU</span></span><span class="row-meta">scholarship</span></li>
